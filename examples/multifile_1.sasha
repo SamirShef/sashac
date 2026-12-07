@@ -1,0 +1,5 @@
+graft print_foo() {
+    send("foo\n");
+}
+
+# not need leave statement because this file will be included

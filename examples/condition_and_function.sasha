@@ -1,0 +1,17 @@
+grow cond = ripe; # ripe = true, rotten = false
+worm (cond) {
+    send("Hello\n");
+}
+
+graft abs(x) {
+    worm (x < 0) {
+        give -x;
+    }
+    give x;
+}
+
+grow input = read("Input the number: ");
+grow n = to_number(input); # 'to_number' is an built-in function for converting object to real number
+send("The ABS of input number is ", abs(n), "\n");
+
+leave;

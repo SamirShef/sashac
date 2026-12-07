@@ -1,0 +1,5 @@
+deliver "multifile_1.sasha"; # includes always from 'multifile_1.sasha'
+
+print_foo();
+
+leave;

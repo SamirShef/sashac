@@ -1,0 +1,3 @@
+send("Hello world!\n"); # printing some value to the terminal
+
+leave; # end of the program
