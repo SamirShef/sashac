@@ -13,7 +13,8 @@ enum class TokenKind : std::uint8_t {
 
     NumLit,
     StrLit,
-    BoolLit
+    BoolLit,
+    Eof
 };
 
 struct Token {
@@ -21,4 +22,10 @@ struct Token {
     std::string   Value;
     std::uint32_t Line;
     std::uint32_t Col;
+
+    Token (TokenKind kind, std::string value, std::uint32_t line, std::uint32_t col)
+        : Kind (kind), Value (std::move (value)), Line (line), Col (col) {}
+
+    Token (TokenKind kind, std::uint32_t line, std::uint32_t col)
+        : Kind (kind), Line (line), Col (col) {}
 };
