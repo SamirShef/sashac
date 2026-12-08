@@ -38,8 +38,8 @@ private:
 
     char
     peek (int rpos = 0) const {
-        auto offset = _pos + rpos;
-        if (offset < 0 || offset >= _src.length ()) {
+        std::uint32_t offset = _pos + rpos;
+        if (offset >= _src.length ()) {
             return '\0';
         }
         return _src[offset];

@@ -13,6 +13,7 @@ set(sashac-core-src
 add_library(sashac-core STATIC ${sashac-core-src})
 target_include_directories(sashac-core PRIVATE include)
 add_executable(sashac src/main.cpp)
+target_include_directories(sashac PRIVATE include)
 target_link_libraries(sashac PRIVATE sashac-core)
 
 if(MSVC)
