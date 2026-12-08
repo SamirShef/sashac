@@ -36,6 +36,28 @@ private:
     void
     skipEscapeSequence ();
 
+    char
+    peek (int rpos = 0) const {
+        auto offset = _pos + rpos;
+        if (offset < 0 || offset >= _src.length ()) {
+            return '\0';
+        }
+        return _src[offset];
+    }
+
+    char
+    advance () {
+        char c = peek ();
+        ++_pos;
+        if (c == '\n') {
+            ++_line;
+            _col = 1;
+        } else {
+            ++_col;
+        }
+        return c;
+    }
+
     constexpr bool
     atEnd () const {
         return _pos >= _src.length () || _src[_pos] == '\0';
